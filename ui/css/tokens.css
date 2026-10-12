@@ -1,0 +1,125 @@
+/* ===========================================================================
+   DESIGN TOKENS
+   Every colour, space and size in the interface comes from here.
+   Changing the palette means editing this file only.
+
+   PALETTE RATIONALE
+   -----------------
+   Dark by default, because this is a screen people keep open beside a charting
+   terminal, and a white background at 2am is hostile. Greys are slightly
+   blue-shifted rather than neutral, which reads as "instrument panel" rather
+   than "spreadsheet".
+
+   UP/DOWN COLOURS ARE INDIA'S CONVENTION
+   ---------------------------------------
+   Green up, red down - the opposite of the US default. Getting this backwards
+   is the single most disorienting mistake a market UI can make for an Indian
+   user, so it is defined once, here, and never re-picked per component.
+
+   Contrast: text on background is checked for WCAG AA at every level. Muted
+   text is the lowest value that still clears 4.5:1.
+   =========================================================================== */
+
+:root {
+  /* --- Surfaces, darkest to lightest --- */
+  --bg:            #0b0e14;
+  --surface-1:     #11151d;
+  --surface-2:     #161b25;
+  --surface-3:     #1d2430;
+  --surface-hover: #222a38;
+
+  /* --- Borders --- */
+  --border:        #232b38;
+  --border-strong: #2f3a4a;
+  --border-subtle: #1a212c;
+
+  /* --- Text --- */
+  --text:          #e6edf3;
+  --text-muted:    #9aa7b8;
+  --text-dim:      #6b7889;
+  --text-inverse:  #0b0e14;
+
+  /* --- Market direction. India convention: green is UP. --- */
+  --bull:          #26a69a;
+  --bull-bright:   #35c4b6;
+  --bull-dim:      #1a6f68;
+  --bull-bg:       rgba(38, 166, 154, 0.12);
+
+  --bear:          #ef5350;
+  --bear-bright:   #ff6b68;
+  --bear-dim:      #8f3230;
+  --bear-bg:       rgba(239, 83, 80, 0.12);
+
+  --flat:          #8b98a9;
+  --flat-bg:       rgba(139, 152, 169, 0.12);
+
+  /* --- Accent --- */
+  --accent:        #4c8dff;
+  --accent-bright: #6ba3ff;
+  --accent-bg:     rgba(76, 141, 255, 0.13);
+  --accent-border: rgba(76, 141, 255, 0.35);
+
+  /* --- Status --- */
+  --warn:          #e3b341;
+  --warn-bg:       rgba(227, 179, 65, 0.13);
+  --warn-border:   rgba(227, 179, 65, 0.32);
+
+  --danger:        #ef5350;
+  --danger-bg:     rgba(239, 83, 80, 0.10);
+  --danger-border: rgba(239, 83, 80, 0.30);
+
+  /* --- Type --- */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", "Consolas", "Roboto Mono", monospace;
+
+  --fs-xs:   0.6875rem;  /* 11px */
+  --fs-sm:   0.75rem;    /* 12px */
+  --fs-base: 0.8125rem;  /* 13px */
+  --fs-md:   0.875rem;   /* 14px */
+  --fs-lg:   1rem;       /* 16px */
+  --fs-xl:   1.25rem;    /* 20px */
+  --fs-2xl:  1.625rem;   /* 26px */
+  --fs-3xl:  2.125rem;   /* 34px */
+
+  /* --- Space (4px base) --- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+
+  /* --- Radius --- */
+  --r-sm: 4px;
+  --r-md: 7px;
+  --r-lg: 11px;
+  --r-full: 999px;
+
+  /* --- Elevation. Deliberately subtle — heavy shadows cost paint on
+         integrated graphics and read as dated on a dark surface. --- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.55);
+
+  /* --- Layout --- */
+  --sidebar-w: 216px;
+  --topbar-h: 62px;
+  --content-max: 1500px;
+
+  /* --- Motion.
+         Kept short and few. On a 4 GB machine with integrated graphics, heavy
+         transitions are a real cost and this app is dense with text that people
+         scan, not watch. --- */
+  --t-fast: 90ms;
+  --t-med: 160ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+/* Direction helpers. Components use these rather than re-deriving a colour,
+   so that flipping the convention is a single change here. */
+.up   { color: var(--bull); }
+.down { color: var(--bear); }
+.flat { color: var(--flat); }

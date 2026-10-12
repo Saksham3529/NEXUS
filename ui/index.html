@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>NEXUS — Indian Market Analysis</title>
+  <meta name="description" content="Multi-timeframe analysis of Indian equities. Research tool, not investment advice.">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/paper.css">
+<link rel="stylesheet" href="css/universe.css">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d1117'/><path d='M6 22 L12 14 L17 18 L26 8' stroke='%2326a69a' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <!-- ===================================================================
+       Sidebar. Every implemented screen is a real link; planned screens are
+       marked as such rather than hidden, so the roadmap is visible without
+       pretending they work.
+       =================================================================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26">
+          <path d="M5 23 L12 14 L17 18 L27 7" stroke="currentColor" stroke-width="2.5"
+                fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>NEXUS</strong>
+        <small>market intelligence</small>
+      </span>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <p class="nav__group">Overview</p>
+      <a class="nav__item" href="#/dashboard" data-route="dashboard">
+        <span class="nav__label">Dashboard</span>
+      </a>
+      <a class="nav__item" href="#/markets" data-route="markets">
+        <span class="nav__label">Markets</span>
+      </a>
+
+      <p class="nav__group">Analysis</p>
+      <a class="nav__item" href="#/analysis" data-route="analysis">
+        <span class="nav__label">Stock Analysis</span>
+      </a>
+      <a class="nav__item" data-horizon="jobbing" href="#/analysis/jobbing">
+        <span class="nav__label">Jobbing</span>
+        <span class="nav__tag">5m</span>
+      </a>
+      <a class="nav__item" data-horizon="intraday" href="#/analysis/intraday">
+        <span class="nav__label">Intraday</span>
+        <span class="nav__tag">15m</span>
+      </a>
+      <a class="nav__item" data-horizon="swing" href="#/analysis/swing">
+        <span class="nav__label">Swing</span>
+        <span class="nav__tag">1d</span>
+      </a>
+      <a class="nav__item" data-horizon="positional" href="#/analysis/positional">
+        <span class="nav__label">Positional</span>
+        <span class="nav__tag">1d</span>
+      </a>
+      <a class="nav__item" data-horizon="long_term" href="#/analysis/long_term">
+        <span class="nav__label">Long-Term</span>
+        <span class="nav__tag">1wk</span>
+      </a>
+
+      <p class="nav__group">Planning</p>
+      <a class="nav__item" href="#/setup" data-route="setup">
+        <span class="nav__label">Trade Setup</span>
+      </a>
+      <a class="nav__item" href="#/watchlist" data-route="watchlist">
+        <span class="nav__label">Watchlist</span>
+      </a>
+      <a class="nav__item" href="#/portfolio" data-route="portfolio">
+        <span class="nav__label">Portfolio</span>
+      </a>
+      <a class="nav__item" href="#/paper" data-route="paper">
+        <span class="nav__label">Paper Trading</span>
+        <span class="nav__tag">VIRTUAL</span>
+      </a>
+      <a class="nav__item" href="#/backtest" data-route="backtest">
+        <span class="nav__label">Backtesting</span>
+      </a>
+      <a class="nav__item" href="#/settings" data-route="settings">
+        <span class="nav__label">Settings</span>
+      </a>
+    </nav>
+
+    <div class="sidebar__foot">
+      <div class="stat-line">
+        <span class="stat-line__dot" id="health-dot" data-state="unknown" aria-hidden="true"></span>
+        <span id="health-text">connecting…</span>
+      </div>
+      <p class="sidebar__note">Research tool. Not investment advice.</p>
+    </div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar__crumb">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-sub" class="topbar__sub">Loading…</p>
+      </div>
+
+      <!-- The command bar. Same input as the old symbol search: it still
+           autocompletes tickers as you type, and it now also accepts a
+           sentence. "Analyse TCS for intraday" and "backtest Reliance for
+           swing" and "show my watchlist" all work from here, through the same
+           router the microphone uses. -->
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <label class="visually-hidden" for="search-input">NEXUS command bar</label>
+        <input id="search-input" name="q" type="search"
+               placeholder="Ask NEXUS — analyse TCS for intraday, or search RELIANCE…"
+               spellcheck="false" autocapitalize="off">
+        <div class="search__results" id="search-results" hidden role="listbox"></div>
+      </form>
+    </header>
+
+    <!-- "NEXUS / [Command understood]" plus whatever the command produced.
+         Sits above the content and stays until the next command replaces it. -->
+    <div class="command-feedback" id="command-feedback" hidden></div>
+
+    <main class="main" id="main" tabindex="-1">
+      <div class="loading" id="boot">
+        <div class="loading__spinner" aria-hidden="true"></div>
+        <p>Starting NEXUS…</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        All figures come from an unofficial data source and may be delayed,
+        incomplete or wrong. Candlestick patterns are context, not prediction.
+        Historical behaviour does not predict future prices.
+        <strong>This is not investment advice.</strong>
+      </p>
+    </footer>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script type="module" src="js/app.js"></script>
+<noscript>
+  <p style="padding:2rem;color:#e6edf3">
+    NEXUS needs JavaScript. It is a single-page application with no server-rendered
+    fallback, deliberately — every view is the same components over a JSON API.
+  </p>
+</noscript>
+</body>
+</html>

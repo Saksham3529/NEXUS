@@ -1,0 +1,83 @@
+# NEXUS - runtime dependencies
+#
+# Pinned to the exact versions currently installed in .venv so that a fresh
+# machine reproduces the environment that the tests were last green on.
+#
+# HARDWARE NOTE (i3-6006U, 4 GB RAM, no GPU):
+#   This list is deliberately almost empty. Everything here is pure-Python or
+#   ships prebuilt wheels, so nothing needs a C toolchain to install.
+#
+#   Specifically ABSENT, and expected to stay absent:
+#     - TA-Lib / ta          needs a compiled C library (MSVC on Windows)
+#     - scikit-learn         not needed; nothing here is machine learning
+#     - tensorflow / torch   exceed total system RAM on their own
+#     - fastapi / uvicorn    heavier than this machine can comfortably host
+#
+#   Adding a dependency is a real cost on this box: at 3.87 GB total RAM the
+#   machine is usually running under 500 MB free. Budget for it before adding it.
+
+# --- Core numerics -----------------------------------------------------------
+# indicators.py and backtest.py are written directly against these two.
+numpy==2.3.5
+pandas==2.3.3
+
+# --- Market data provider ---------------------------------------------------
+# Pure Python. Installs from prebuilt wheels, no C toolchain, no API key.
+# Covers NSE (.NS), BSE (.BO), NIFTY and SENSEX.
+#
+# It is UNOFFICIAL and rate-limited, and its fundamental data is patchy for
+# Indian tickers. That is why it sits behind data.provider.MarketDataProvider -
+# so a broker feed or licensed vendor can replace it without touching the
+# analysis engine. Do not let engine code import this directly.
+yfinance==1.7.0
+
+# --- Web interface ----------------------------------------------------------
+# Flask, deliberately, not FastAPI.
+#
+# Measured on this machine: importing Flask costs 0.39s and about 1 MB, and the
+# whole running stack (pandas + yfinance + Flask + analysis) sits at 96 MB
+# resident. FastAPI would add pydantic and an async stack for a single-user
+# local app serving nine endpoints - no concurrency to justify it, and at under
+# 1 GB of free RAM the headroom is worth more elsewhere.
+flask==3.1.3
+
+# Flask's own dependencies, pinned for a reproducible environment.
+blinker==1.9.0
+click==8.5.0
+itsdangerous==2.2.0
+jinja2==3.1.6
+markupsafe==3.0.4
+werkzeug==3.1.9
+
+# --- Transitive (yfinance / pandas require these) ---------------------------
+# Listed explicitly so this file is a complete, honest description of the
+# environment rather than something that only resolves by luck.
+python-dateutil==2.9.0.post0
+pytz==2026.4
+tzdata==2026.4
+six==1.17.0
+beautifulsoup4==4.15.0
+certifi==2026.7.22
+cffi==2.1.1
+charset-normalizer==3.5.2
+curl_cffi==0.16.3
+idna==3.20
+lxml==6.1.3
+multitasking==0.0.13
+peewee==4.5.2
+platformdirs==4.12.2
+protobuf==7.36.2
+pycparser==3.0
+requests==2.34.2
+soupsieve==2.10
+typing_extensions==4.16.0
+urllib3==2.8.0
+websockets==17.1
+
+# ============================================================================
+# OPTIONAL - not required to run NEXUS
+# ============================================================================
+# Node.js is used only by tests/run_ui_checks.py, which verifies the frontend
+# against a running server. NEXUS itself is plain ES modules with no build step,
+# so no npm package is needed - and none is listed here deliberately. If Node is
+# absent, that runner says so and exits cleanly.

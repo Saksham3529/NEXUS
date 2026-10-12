@@ -1,0 +1,260 @@
+/* ===========================================================================
+   LAYOUT
+   Sidebar + main. The sidebar collapses on narrow screens; everything else is
+   a single scrolling column, because a research tool is read top to bottom.
+   =========================================================================== */
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+/* --- Sidebar ------------------------------------------------------------ */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-1);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  min-height: var(--topbar-h);
+}
+.brand__mark { color: var(--bull); display: flex; }
+.brand__text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand__text strong {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.brand__text small {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.nav { padding: var(--sp-3) var(--sp-2); flex: 1; }
+
+.nav__group {
+  margin: var(--sp-4) var(--sp-3) var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-dim);
+}
+.nav__group:first-child { margin-top: var(--sp-1); }
+
+.nav__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--text-muted);
+  font-size: var(--fs-base);
+  text-decoration: none;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.nav__item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav__item.is-active {
+  background: var(--accent-bg);
+  color: var(--accent-bright);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.nav__item--planned { cursor: not-allowed; opacity: 0.42; }
+.nav__item--planned:hover { background: none; color: var(--text-muted); }
+
+.nav__label { flex: 1; }
+
+.nav__tag {
+  padding: 1px var(--sp-2);
+  border-radius: var(--r-full);
+  background: var(--surface-3);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-family: var(--font-mono);
+}
+.nav__tag--muted { font-family: var(--font); }
+
+.sidebar__foot {
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--border);
+}
+.stat-line {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+.stat-line__dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  flex-shrink: 0;
+}
+.stat-line__dot[data-state="ok"]    { background: var(--bull); }
+.stat-line__dot[data-state="error"] { background: var(--bear); }
+.stat-line__dot[data-state="offline"] { background: var(--warn); }
+
+.sidebar__note {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+
+/* --- Main column -------------------------------------------------------- */
+
+.main-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;   /* lets grid children shrink instead of forcing overflow */
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-5);
+  min-height: var(--topbar-h);
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar__crumb { min-width: 0; }
+.topbar__sub {
+  margin: 1px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- Search ------------------------------------------------------------- */
+
+.search { position: relative; flex: 0 1 300px; min-width: 180px; }
+.search input {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--fs-base);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.search input::placeholder { color: var(--text-dim); }
+.search input:focus {
+  border-color: var(--accent-border);
+  outline: none;
+}
+
+.search__results {
+  position: absolute;
+  top: calc(100% + var(--sp-1));
+  left: 0; right: 0;
+  z-index: 40;
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--surface-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+}
+.search__results button {
+  display: block;
+  width: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  font-size: var(--fs-base);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.search__results button:last-child { border-bottom: none; }
+.search__results button:hover,
+.search__results button.is-active {
+  background: var(--accent-bg);
+  color: var(--accent-bright);
+}
+.search__empty { padding: var(--sp-3); color: var(--text-dim); font-size: var(--fs-sm); }
+
+/* --- Main --------------------------------------------------------------- */
+
+.main {
+  flex: 1;
+  padding: var(--sp-5);
+  max-width: var(--content-max);
+  width: 100%;
+}
+.main:focus { outline: none; }
+
+.footer {
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid var(--border);
+  background: var(--surface-1);
+}
+.footer p {
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  max-width: 90ch;
+}
+.footer strong { color: var(--text-muted); }
+
+/* --- Grids --------------------------------------------------------------
+   Auto-fit with a minmax floor, so the layout reflows without media queries.
+   A grid that needs five breakpoints to survive is a grid that will break. */
+
+.grid { display: grid; gap: var(--sp-4); }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.grid--sidebar { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); }
+
+@media (max-width: 1100px) {
+  .grid--sidebar { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; gap: var(--sp-1); padding: var(--sp-2); }
+  .nav__group { display: none; }
+  .nav__item { white-space: nowrap; }
+  .nav__item.is-active { box-shadow: inset 0 -2px 0 var(--accent); }
+  .sidebar__foot { display: none; }
+  .brand { border-bottom: none; border-right: 1px solid var(--border); min-height: auto; }
+  .brand__text small { display: none; }
+  .topbar { flex-wrap: wrap; }
+  .search { flex: 1 1 100%; }
+  .main { padding: var(--sp-4) var(--sp-3); }
+}

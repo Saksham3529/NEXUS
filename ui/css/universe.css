@@ -1,0 +1,139 @@
+/* ============================================================================
+   THE STOCK UNIVERSE
+   ----------------------------------------------------------------------------
+   Styles for the exchange-listing search results and the universe panel.
+
+   The rule these styles exist to enforce: a LISTING STATUS and a MARKET-DATA
+   STATUS must never be mistakable for one another. `ACTIVE` (what the exchange
+   says) and `LIVE` (what the data feed says) are different facts about different
+   subjects, and styling them identically would let a reader believe NEXUS is
+   quoting a suspended scrip in real time.
+   ============================================================================ */
+
+/* -- search suggestion rows ------------------------------------------------ */
+
+.search__results button,
+#search-results button {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  grid-template-areas:
+    'badge ticker name extras'
+    '.     isin   isin  isin';
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#search-results button:hover,
+#search-results button.is-active {
+  background: var(--surface-3);
+}
+
+.search__results .badge,
+#search-results .badge { grid-area: badge; }
+#search-results strong { grid-area: ticker; font-family: var(--font-mono, monospace); }
+#search-results .search__name {
+  grid-area: name;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#search-results .muted,
+#search-results .search__isin { grid-area: extras; }
+#search-results .search__isin {
+  grid-area: isin;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-family: var(--font-mono, monospace);
+}
+
+/* -- exchange badges ------------------------------------------------------- */
+.badge--nse {
+  background: var(--accent-bg);
+  color: var(--accent-bright);
+  border-color: var(--accent-border);
+}
+.badge--bse {
+  background: var(--bull-bg);
+  color: var(--bull-bright);
+  border-color: rgba(38, 166, 154, 0.3);
+}
+
+/* -- listing status, from the exchange --------------------------------------
+   Deliberately neutral. An exchange saying a scrip is active is a fact about a
+   listing, not a claim about data, and it must not borrow the colours the data
+   statuses use. */
+.badge--active    { background: var(--surface-3); color: var(--text-dim);  border-color: var(--border); }
+.badge--suspended { background: var(--bear-bg);   color: var(--bear-bright); border-color: rgba(239, 83, 80, 0.3); }
+.badge--restricted { background: var(--warn-bg);  color: var(--warn);     border-color: var(--warn-border); }
+
+/* -- the universe panel ----------------------------------------------------- */
+.universe__banner {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+}
+.universe__banner.stale { border-color: var(--bear-bright); }
+
+.universe__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+}
+
+.universe__counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0;
+}
+
+.universe__gaps {
+  margin: var(--sp-3) 0 0;
+  padding-left: var(--sp-4);
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.universe__gaps li { margin-bottom: var(--sp-2); }
+.universe__gaps strong { color: var(--text); }
+
+.universe__progress {
+  margin: var(--sp-2) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.universe__error {
+  margin: var(--sp-2) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--bear-bright);
+  border-radius: var(--r-sm);
+  background: var(--bear-bg);
+  color: var(--bear-bright);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.universe__sources {
+  margin: var(--sp-2) 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.universe__sources code {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.76rem;
+  word-break: break-all;
+}

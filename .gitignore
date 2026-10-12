@@ -1,0 +1,90 @@
+# NEXUS — things that must not be committed
+#
+# The rule: anything here is either generated, machine-specific, or the user's
+# own data. A cache of price bars, a portfolio of real holdings, and an API key
+# have no business in a repository.
+
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments. `.venv` in particular is machine-specific and enormous,
+# and it is rebuilt with `pip install -r requirements.txt` in seconds.
+.venv/
+venv/
+env/
+ENV/
+
+# --- Test and type output --------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+
+# --- Runtime state. THIS IS THE IMPORTANT PART. ---------------------------
+# Everything under storage/ is the user's own data, not source.
+#
+#   storage/settings.json      capital figure, model endpoint
+#   storage/watchlist.json     the symbols you track
+#   storage/portfolio.json     your positions and their cost basis
+#   cache/                     downloaded price bars
+#
+# Committing any of these would publish someone's financial data, and a stale
+# copy would also be restored over their current one on a fresh clone.
+storage/
+cache/
+*.corrupt-*.json
+
+
+# --- Secrets ---------------------------------------------------------------
+# The AI API key is read from the environment at call time and is never written
+# to disk by NEXUS. These entries are belt and braces, for the case where
+# somebody saves one here by hand.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+
+
+# --- Editors and OS --------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+# --- Logs ------------------------------------------------------------------
+*.log
+logs/
+
+
+# --- Temporary files -------------------------------------------------------
+# Written atomically then renamed, so one of these surviving means a write was
+# interrupted. They are never worth committing.
+.settings-*.tmp
+*.tmp
+*.bak
+
+
+# --- Frontend --------------------------------------------------------------
+# No bundler is used - that is deliberate - but keep this here in case one ever
+# is, so node_modules never reaches a repository.
+node_modules/

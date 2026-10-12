@@ -1,0 +1,176 @@
+/* ============================================================================
+   PAPER TRADING - VIRTUAL MONEY
+   ----------------------------------------------------------------------------
+   Styles for the paper account, the order ticket and the trade history.
+
+   The rule these styles exist to enforce is HONESTY OF STATUS. A cached price and
+   a live price must never look the same, and `LIVE` must not be the same colour as
+   `MARKET CLOSED`. Someone reading a P/L has to be able to see, without clicking
+   anything, that the number under it is a delayed number.
+   ============================================================================ */
+
+/* -- the banner ------------------------------------------------------------
+   Impossible to miss on purpose. A simulator whose only warning is a grey
+   footnote at the bottom of a page is a simulator people mistake for a brokerage
+   screen, which is the single outcome this feature must never have. */
+.paper__banner {
+  border-color: var(--warn-border);
+  background: var(--warn-bg);
+}
+.paper__banner-title {
+  margin: 0 0 var(--sp-2);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--warn);
+}
+.paper__banner-body {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+}
+
+/* -- freshness labels ------------------------------------------------------
+   `live` is the only one allowed to look calm. Everything else is warmer, because
+   everything else means "this number may not be current". */
+.badge--live               { background: var(--bull-bg);   color: var(--bull-bright);  border-color: rgba(38,166,154,0.3); }
+.badge--delayed            { background: var(--warn-bg);   color: var(--warn);         border-color: var(--warn-border); }
+.badge--cached             { background: var(--surface-3); color: var(--text-dim);     border-color: var(--border); }
+.badge--market-closed      { background: var(--surface-3); color: var(--text-dim);     border-color: var(--border); }
+.badge--data-unavailable   { background: var(--bear-bg);   color: var(--bear-bright);  border-color: rgba(239,83,80,0.3); }
+
+/* The one badge that means "none of this is real money". */
+.badge--virtual {
+  background: var(--accent-bg);
+  color: var(--accent-bright);
+  border-color: var(--accent-border);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.nav__tag {
+  margin-left: auto;
+  margin-right: var(--sp-2);
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-bg);
+  color: var(--accent-bright);
+  border: 1px solid var(--accent-border);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* -- the order ticket ------------------------------------------------------ */
+.paper__no-real {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px dashed var(--warn-border);
+  border-radius: var(--r-sm);
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.paper__grid { margin-bottom: var(--sp-3); }
+
+.paper__warnings {
+  margin: 0 0 var(--sp-3);
+  padding-left: var(--sp-4);
+  color: var(--warn);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.paper__error {
+  margin: 0 0 var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--bear-bright);
+  border-radius: var(--r-sm);
+  background: var(--bear-bg);
+  color: var(--bear-bright);
+  font-size: 0.85rem;
+}
+
+.paper__notice {
+  margin: var(--sp-3) 0 0;
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--warn);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.paper__fine {
+  margin: var(--sp-3) 0 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.paper__trade-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-3);
+  margin: var(--sp-3) 0;
+}
+
+.paper__history-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: flex-end;
+  margin: var(--sp-3) 0;
+}
+
+.paper__unpriced td {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* -- the assumptions -------------------------------------------------------
+   Collapsed by default, because it is a wall of text, and one click away because
+   a charge schedule nobody can read is a charge schedule nobody can check. */
+.paper__assumptions {
+  margin: var(--sp-3) 0;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: 0.82rem;
+}
+.paper__assumptions summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.paper__assumption {
+  margin: var(--sp-2) 0 0;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.paper__assumption strong { color: var(--text); }
+
+/* -- buttons --------------------------------------------------------------- */
+.paper__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.btn--danger {
+  border-color: var(--bear-bright);
+  color: var(--bear-bright);
+  background: transparent;
+}
+.btn--danger:hover { background: var(--bear-bg); }
+.btn--primary[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
